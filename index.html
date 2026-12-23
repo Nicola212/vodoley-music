@@ -393,35 +393,5 @@ function animateStage() {
 animateStage();
 renderPlaylist('Все');
 </script>
-<button id="genCoverBtn" style="position:fixed;top:14px;right:14px;z-index:999;background:linear-gradient(135deg,#fbbf24,#00f5d4);color:#04050c;font-weight:800;border:none;padding:10px 16px;border-radius:12px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,0.6);">📸 Скачать новую preview.png</button>
-<script>
-document.getElementById('genCoverBtn').onclick = () => {
-    const c = document.createElement('canvas'); c.width = 1200; c.height = 630;
-    const ctx = c.getContext('2d'), img = document.getElementById('avatarImg');
-    const bg = ctx.createRadialGradient(600, 260, 40, 600, 315, 760);
-    bg.addColorStop(0, '#0c2766'); bg.addColorStop(0.55, '#071336'); bg.addColorStop(1, '#030614');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 630);
-    const cols = ['#00f5d4', '#38bdf8', '#fbbf24', '#a855f7', '#ff2a85'];
-    for (let i = 0; i < 42; i++) {
-        const x = 55 + i * 26, h = 40 + Math.abs(Math.sin(i * 0.38)) * 85 + Math.abs(Math.cos(i * 0.65)) * 40;
-        ctx.fillStyle = cols[i % cols.length]; ctx.fillRect(x, 560 - h, 13, h);
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(x, 560 - h, 13, 3);
-    }
-    ctx.save(); ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 40;
-    ctx.beginPath(); ctx.arc(600, 205, 135, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
-    ctx.drawImage(img, 465, 70, 270, 270); ctx.restore();
-    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.arc(600, 205, 136, 0, Math.PI * 2); ctx.stroke();
-    ctx.textAlign = 'center'; ctx.font = '900 88px Segoe UI, Arial';
-    for (let d = 10; d >= 1; d--) { ctx.fillStyle = '#08183a'; ctx.fillText('ВОДОЛЕЙ', 600 + d * 0.8, 435 + d * 0.8); }
-    const tg = ctx.createLinearGradient(340, 370, 860, 440);
-    tg.addColorStop(0, '#fde047'); tg.addColorStop(0.5, '#ffffff'); tg.addColorStop(1, '#38bdf8');
-    ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 24;
-    ctx.fillStyle = tg; ctx.fillText('ВОДОЛЕЙ', 600, 435); ctx.shadowBlur = 0;
-    ctx.font = 'bold 28px Segoe UI, Arial'; ctx.fillStyle = '#e2e8f0';
-    ctx.fillText('ОФИЦИАЛЬНЫЙ МУЗЫКАЛЬНЫЙ САЙТ • СЛУШАТЬ И СКАЧАТЬ', 600, 490);
-    const a = document.createElement('a'); a.download = 'preview.png'; a.href = c.toDataURL('image/png'); a.click();
-};
-</script>
 </body>
 </html>
