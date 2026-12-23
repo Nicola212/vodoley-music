@@ -15,15 +15,13 @@ body { background: var(--bg); color: var(--text); min-height: 100vh; display: fl
 .mood-btn:hover { background: rgba(255,255,255,0.12); }
 .mood-btn.active { background: rgba(255, 255, 255, 0.2); border-color: var(--accent1); box-shadow: 0 0 12px rgba(0, 245, 212, 0.35); }
 .container { width: 100%; max-width: 720px; position: relative; z-index: 2; }
-header, .track-item, .search-input, .genre-btn, .social-link { box-shadow: 0 10px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.15); backdrop-filter: blur(16px); }
+header, .track-item, .search-input, .genre-btn { box-shadow: 0 10px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.15); backdrop-filter: blur(16px); }
 header { text-align: center; margin-bottom: 22px; padding: 30px 20px; background: var(--card); border: 1px solid rgba(255,255,255,0.16); border-radius: 24px; }
-.avatar { width: 106px; height: 106px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid var(--accent1); display: block; transition: 0.3s; object-fit: cover; }
+.avatar { width: 106px; height: 106px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid var(--accent1); display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 30%, rgba(0,245,212,0.22), rgba(168,85,247,0.18), #0c0f1c); font-size: 3.2rem; color: #00f5d4; text-shadow: 0 0 14px #00f5d4, 0 0 28px #a855f7, 0 0 42px #ff2a85; user-select: none; transition: 0.3s; }
 .avatar.playing { animation: avatarGlow 2s infinite ease-in-out; }
 @keyframes avatarGlow { 0%, 100% { box-shadow: 0 0 16px rgba(0,245,212,0.6), 0 0 32px rgba(168,85,247,0.4); } 50% { box-shadow: 0 0 26px rgba(255,42,133,0.85), 0 0 46px rgba(254,228,64,0.55); } }
 h1 { font-size: 2.4rem; letter-spacing: 3px; background: linear-gradient(90deg, #00f5d4, #a855f7, #ff2a85, #fee440); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
-.bio { color: var(--muted); font-size: 0.96rem; margin-bottom: 18px; }
-.btn-donate { display: inline-block; text-decoration: none; background: linear-gradient(135deg, #ff2a85, #a855f7, #00f5d4); color: #ffffff; font-weight: 700; padding: 12px 26px; border-radius: 14px; transition: transform 0.2s, box-shadow 0.2s; text-shadow: 0 1px 3px rgba(0,0,0,0.4); }
-.btn-donate:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 42, 133, 0.45); }
+.bio { color: var(--muted); font-size: 0.96rem; }
 .search-wrap { margin-bottom: 16px; position: relative; }
 .search-input { width: 100%; background: var(--card); border: 1px solid rgba(255,255,255,0.18); color: var(--text); padding: 12px 18px 12px 42px; border-radius: 16px; font-size: 0.95rem; outline: none; transition: 0.2s; }
 .search-input:focus { border-color: var(--accent1); box-shadow: 0 0 18px rgba(0,245,212,0.28); }
@@ -51,15 +49,14 @@ h1 { font-size: 2.4rem; letter-spacing: 3px; background: linear-gradient(90deg, 
 @keyframes eqBounce { 0%, 100% { height: 4px; } 50% { height: 14px; } }
 .track-info { min-width: 0; }
 .track-title { font-size: 1.05rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.track-genre { display: inline-block; font-size: 0.75rem; color: #f472b6; border: 1px solid rgba(244,114,182,0.45); padding: 1px 9px; border-radius: 10px; margin-top: 4px; }
+.track-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+.track-genre { display: inline-block; font-size: 0.75rem; color: #f472b6; border: 1px solid rgba(244,114,182,0.45); padding: 1px 9px; border-radius: 10px; }
+.play-count { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; color: var(--accent1); background: rgba(0, 245, 212, 0.1); border: 1px solid rgba(0, 245, 212, 0.28); padding: 1px 8px; border-radius: 10px; }
 .track-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .icon-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: var(--text); width: 34px; height: 34px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; transition: 0.2s; }
 .icon-btn:hover { border-color: var(--accent1); background: rgba(255,255,255,0.15); }
 .icon-btn.fav-active { border-color: #ff2a85; color: #ff2a85; background: rgba(255,42,133,0.18); }
 .btn-download { text-decoration: none; background: linear-gradient(135deg, #00f5d4, #fee440); color: #04050c; font-weight: 700; font-size: 0.85rem; padding: 8px 14px; border-radius: 10px; flex-shrink: 0; }
-.socials { margin-top: 30px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-.social-link { text-decoration: none; color: var(--text); border: 1px solid rgba(255,255,255,0.2); padding: 10px 18px; border-radius: 12px; background: var(--card); transition: 0.2s; }
-.social-link:hover { border-color: var(--accent2); transform: translateY(-1px); }
 footer { margin-top: 25px; color: var(--text); font-size: 0.85rem; text-align: center; text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
 .media-player { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(8, 10, 20, 0.94); border-top: 1px solid rgba(255,255,255,0.18); padding: 8px 20px 12px; z-index: 100; backdrop-filter: blur(14px); }
 .player-inner { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; }
@@ -78,19 +75,7 @@ footer { margin-top: 25px; color: var(--text); font-size: 0.85rem; text-align: c
 .modal-title { font-size: 1.15rem; font-weight: 700; color: #fee440; }
 .modal-close { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; line-height: 1; }
 .modal-body { overflow-y: auto; white-space: pre-line; line-height: 1.65; color: var(--text); font-size: 0.98rem; padding-right: 6px; }
-@media (max-width: 540px) {
-  body { padding-top: 62px; padding-bottom: 175px; }
-  .mood-bar { top: 10px; left: 50%; transform: translateX(-50%); padding: 4px 8px; gap: 4px; }
-  .mood-btn { width: 30px; height: 30px; font-size: 0.9rem; }
-  header { padding: 22px 15px; }
-  h1 { font-size: 1.9rem; }
-  .track-item { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px; }
-  .track-left { width: 100%; }
-  .track-title { white-space: normal; line-height: 1.3; }
-  .track-actions { width: 100%; justify-content: flex-end; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; }
-  .btn-download { margin-left: auto; }
-  #volBar { display: none; }
-}
+@media (max-width: 540px) { body { padding-top: 62px; padding-bottom: 175px; } .mood-bar { top: 10px; left: 50%; transform: translateX(-50%); padding: 4px 8px; gap: 4px; } .mood-btn { width: 30px; height: 30px; font-size: 0.9rem; } header { padding: 22px 15px; } h1 { font-size: 1.9rem; } .track-item { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px; } .track-left { width: 100%; } .track-title { white-space: normal; line-height: 1.3; } .track-actions { width: 100%; justify-content: flex-end; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; } .btn-download { margin-left: auto; } #volBar { display: none; } }
 </style>
 </head>
 <body>
@@ -99,14 +84,14 @@ footer { margin-top: 25px; color: var(--text); font-size: 0.85rem; text-align: c
 <div class="mood-bar" title="Выбор цветовой палитры эквалайзера">
     <button class="mood-btn active" data-mood="auto" title="Автосмена палитр">✨</button>
     <button class="mood-btn" data-mood="spectrum" title="Полный спектр">🌈</button>
-    <button class="mood-btn" data-mood="lyric" title="Лирика (фиолетово-розовый неон)">💜</button>
-    <button class="mood-btn" data-mood="chanson" title="Шансон (золотой ночной город)">🔥</button>
-    <button class="mood-btn" data-mood="rock" title="Рок (алый и электрик)">⚡</button>
+    <button class="mood-btn" data-mood="lyric" title="Лирика">💜</button>
+    <button class="mood-btn" data-mood="chanson" title="Шансон">🔥</button>
+    <button class="mood-btn" data-mood="rock" title="Рок">⚡</button>
 </div>
 
 <div class="container">
     <header>
-        <div id="avatarImg" class="avatar" style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 30%, rgba(0,245,212,0.22), rgba(168,85,247,0.18), #0c0f1c);font-size:3.2rem;color:#00f5d4;text-shadow:0 0 14px #00f5d4, 0 0 28px #a855f7, 0 0 42px #ff2a85;user-select:none;">♒</div>
+        <div id="avatarImg" class="avatar">♒</div>
         <h1>ВОДОЛЕЙ</h1>
         <p class="bio">Авторские песни. Выбирайте жанр, слушайте онлайн и скачивайте бесплатно.</p>
     </header>
@@ -161,49 +146,61 @@ const allTracks = window.TRACK_LIST || new Array();
 let visibleTracks = allTracks;
 let currentFile = '';
 let searchQuery = '';
-let favList = JSON.parse(localStorage.getItem('vodolei_favs') || '[]');
+let favList = new Array();
+try { favList = JSON.parse(localStorage.getItem('vodolei_favs')) || new Array(); } catch (e) {}
+let playCounts = {};
+let countedSession = {};
+
+function getTrackKey(file) {
+    let hash = 0;
+    for (let i = 0; i < file.length; i++) { hash = ((hash << 5) - hash) + file.charCodeAt(i); hash |= 0; }
+    return 't_' + Math.abs(hash);
+}
+
+function fetchTrackCount(file) {
+    const key = getTrackKey(file);
+    fetch('https://counterapi.dev' + key)
+        .then(r => r.ok ? r.json() : { count: 0 })
+        .then(d => {
+            playCounts[file] = d.count || 0;
+            const badge = document.querySelector(`[data-count="${CSS.escape(file)}"]`);
+            if (badge) badge.textContent = '🎧 ' + playCounts[file];
+        }).catch(() => {});
+}
+
+function registerPlay(file) {
+    if (countedSession[file]) return;
+    countedSession[file] = true;
+    const key = getTrackKey(file);
+    fetch('https://counterapi.dev' + key + '/up')
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+            if (d && typeof d.count === 'number') {
+                playCounts[file] = d.count;
+                const badge = document.querySelector(`[data-count="${CSS.escape(file)}"]`);
+                if (badge) badge.textContent = '🎧 ' + playCounts[file];
+            }
+        }).catch(() => {});
+}
+
+allTracks.forEach(t => fetchTrackCount(t.file));
 
 function getFileName(p) { return p.split('/').pop().replace(/\.[^/.]+$/, ""); }
 function encodePath(p) { return p.split('/').map(encodeURIComponent).join('/'); }
 function fmt(s) { return isNaN(s) ? '0:00' : Math.floor(s/60) + ':' + (Math.floor(s%60) < 10 ? '0' : '') + Math.floor(s%60); }
 
-function showToast(text) {
-    toastMsg.textContent = text;
-    toastMsg.classList.add('show');
-    setTimeout(() => toastMsg.classList.remove('show'), 2400);
-}
+function showToast(text) { toastMsg.textContent = text; toastMsg.classList.add('show'); setTimeout(() => toastMsg.classList.remove('show'), 2400); }
 
 function shareTrack(e, title, file) {
     e.stopPropagation();
     const url = window.location.origin + window.location.pathname + '?track=' + encodeURIComponent(file);
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(url).then(() => showToast('🔗 Ссылка на «' + title + '» скопирована!'));
-    } else {
-        const tmp = document.createElement('input');
-        tmp.value = url; document.body.appendChild(tmp); tmp.select();
-        document.execCommand('copy'); document.body.removeChild(tmp);
-        showToast('🔗 Ссылка на «' + title + '» скопирована!');
-    }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(url).then(() => showToast('🔗 Ссылка на «' + title + '» скопирована!')); }
+    else { const tmp = document.createElement('input'); tmp.value = url; document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); document.body.removeChild(tmp); showToast('🔗 Ссылка на «' + title + '» скопирована!'); }
 }
 
-searchInput.oninput = e => {
-    searchQuery = e.target.value.trim().toLowerCase();
-    renderPlaylist(document.querySelector('.genre-btn.active').dataset.genre);
-};
-
-function toggleFav(e, f) {
-    e.stopPropagation();
-    favList = favList.includes(f) ? favList.filter(x => x !== f) : favList.concat(f);
-    localStorage.setItem('vodolei_favs', JSON.stringify(favList));
-    renderPlaylist(document.querySelector('.genre-btn.active').dataset.genre);
-}
-
-function openLyrics(e, t, txt) {
-    e.stopPropagation();
-    document.getElementById('lyricsTitle').textContent = t;
-    document.getElementById('lyricsBody').textContent = txt;
-    lyricsModal.classList.add('open');
-}
+searchInput.oninput = e => { searchQuery = e.target.value.trim().toLowerCase(); renderPlaylist(document.querySelector('.genre-btn.active').dataset.genre); };
+function toggleFav(e, f) { e.stopPropagation(); favList = favList.includes(f) ? favList.filter(x => x !== f) : favList.concat(f); localStorage.setItem('vodolei_favs', JSON.stringify(favList)); renderPlaylist(document.querySelector('.genre-btn.active').dataset.genre); }
+function openLyrics(e, t, txt) { e.stopPropagation(); document.getElementById('lyricsTitle').textContent = t; document.getElementById('lyricsBody').textContent = txt; lyricsModal.classList.add('open'); }
 document.getElementById('closeLyrics').onclick = () => lyricsModal.classList.remove('open');
 lyricsModal.onclick = e => { if (e.target === lyricsModal) lyricsModal.classList.remove('open'); };
 function renderPlaylist(g) {
@@ -217,11 +214,12 @@ function renderPlaylist(g) {
     visibleTracks.forEach((item, i) => {
         const title = getFileName(item.file), rawName = item.file.split('/').pop();
         const isPlaying = currentFile === item.file && !audio.paused, isFav = favList.includes(item.file);
+        const countVal = playCounts[item.file] !== undefined ? playCounts[item.file] : 0;
         const div = document.createElement('div');
         div.className = 'track-item' + (currentFile === item.file ? ' active' : '');
         const badge = isPlaying ? '<div class="eq-bars"><span></span><span></span><span></span></div>' : '▶';
         const lyr = item.lyrics ? '<button class="icon-btn" title="Текст песни" data-lyrics="1">📜</button>' : '';
-        div.innerHTML = `<div class="track-left"><div class="play-badge">${badge}</div><div class="track-info"><div class="track-title">${i + 1}. ${title}</div><span class="track-genre">${item.genre}</span></div></div><div class="track-actions">${lyr}<button class="icon-btn" title="Поделиться песней" data-share="1">🔗</button><button class="icon-btn ${isFav ? 'fav-active' : ''}" title="В избранное" data-fav="1">${isFav ? '❤️' : '🤍'}</button><a href="${encodePath(item.file)}" download="ВОДОЛЕЙ - ${rawName}" class="btn-download" onclick="event.stopPropagation()">⬇ Скачать</a></div>`;
+        div.innerHTML = `<div class="track-left"><div class="play-badge">${badge}</div><div class="track-info"><div class="track-title">${i + 1}. ${title}</div><div class="track-meta"><span class="track-genre">${item.genre}</span><span class="play-count" data-count="${item.file}">🎧 ${countVal}</span></div></div></div><div class="track-actions">${lyr}<button class="icon-btn" title="Поделиться песней" data-share="1">🔗</button><button class="icon-btn ${isFav ? 'fav-active' : ''}" title="В избранное" data-fav="1">${isFav ? '❤️' : '🤍'}</button><a href="${encodePath(item.file)}" download="ВОДОЛЕЙ - ${rawName}" class="btn-download" onclick="event.stopPropagation()">⬇ Скачать</a></div>`;
         div.querySelector('[data-fav]').onclick = e => toggleFav(e, item.file);
         div.querySelector('[data-share]').onclick = e => shareTrack(e, title, item.file);
         if (item.lyrics) div.querySelector('[data-lyrics]').onclick = e => openLyrics(e, title, item.lyrics);
@@ -238,7 +236,7 @@ function loadTrack(item, autoPlay = true) {
     const title = getFileName(item.file);
     document.getElementById('nowTitle').textContent = title + ' (' + item.genre + ')';
     if (genreToMood[item.genre]) setMoodManual(genreToMood[item.genre], true);
-    if (autoPlay) audio.play();
+    if (autoPlay) { audio.play(); registerPlay(item.file); }
     renderPlaylist(document.querySelector('.genre-btn.active').dataset.genre);
 }
 
@@ -252,7 +250,7 @@ document.querySelectorAll('.genre-btn').forEach(b => b.onclick = () => {
 });
 
 playBtn.onclick = () => !audio.src ? loadTrack(visibleTracks.at(0)) : (audio.paused ? audio.play() : audio.pause());
-audio.onplay = () => { playBtn.textContent = '⏸'; avatarImg.classList.add('playing'); renderPlaylist(document.querySelector('.genre-btn.active').dataset.genre); };
+audio.onplay = () => { playBtn.textContent = '⏸'; avatarImg.classList.add('playing'); if (currentFile) registerPlay(currentFile); renderPlaylist(document.querySelector('.genre-btn.active').dataset.genre); };
 audio.onpause = () => { playBtn.textContent = '▶'; avatarImg.classList.remove('playing'); renderPlaylist(document.querySelector('.genre-btn.active').dataset.genre); };
 
 document.addEventListener('keydown', e => {
@@ -273,253 +271,108 @@ document.getElementById('seekBar').oninput = e => { if (audio.duration) audio.cu
 document.getElementById('volBar').oninput = e => audio.volume = e.target.value;
 
 const sharedParam = new URLSearchParams(window.location.search).get('track');
-if (sharedParam) {
-    const found = allTracks.find(t => t.file === sharedParam);
-    if (found) setTimeout(() => loadTrack(found, false), 150);
-}
+if (sharedParam) { const found = allTracks.find(t => t.file === sharedParam); if (found) setTimeout(() => loadTrack(found, false), 150); }
 const canvas = document.getElementById('stageCanvas'), ctx = canvas.getContext('2d');
+const vizCanvas = document.getElementById('vizCanvas'), vCtx = vizCanvas.getContext('2d');
 let bokeh = new Array(), sparks = new Array();
 let autoMode = true, moodIndex = 0, moodTimer = 0, sceneTime = 0;
 const moodOrder = new Array('spectrum', 'lyric', 'chanson', 'rock');
 
 const moodPalettes = {
-    spectrum: ['#00f5d4', '#3b82f6', '#a855f7', '#ff2a85', '#fee440', '#84cc16'],
-    lyric:    ['#38bdf8', '#818cf8', '#c084fc', '#f472b6', '#fb7185', '#e879f9'],
-    chanson:  ['#f59e0b', '#fbbf24', '#f97316', '#ef4444', '#fde047', '#fb923c'],
-    rock:     ['#00e5ff', '#3b82f6', '#ff1744', '#ff5252', '#ff9100', '#ffd600']
+    spectrum: new Array('#00f5d4', '#3b82f6', '#a855f7', '#ff2a85', '#fee440', '#84cc16'),
+    lyric:    new Array('#38bdf8', '#818cf8', '#c084fc', '#f472b6', '#fb7185', '#e879f9'),
+    chanson:  new Array('#f59e0b', '#fbbf24', '#f97316', '#ef4444', '#fde047', '#fb923c'),
+    rock:     new Array('#00e5ff', '#3b82f6', '#ff1744', '#ff5252', '#ff9100', '#ffd600')
 };
 
+let audioCtx = null, analyser = null, dataArray = null;
+function initAudioViz() {
+    if (audioCtx) return;
+    try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        const src = audioCtx.createMediaElementSource(audio);
+        analyser = audioCtx.createAnalyser(); analyser.fftSize = 128;
+        src.connect(analyser); analyser.connect(audioCtx.destination);
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+    } catch (e) {}
+}
+audio.addEventListener('play', () => { initAudioViz(); if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); });
+
 function buildStage() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    vizCanvas.width = vizCanvas.offsetWidth || 760; vizCanvas.height = 24;
     bokeh = new Array();
-    for (let i = 0; i < 24; i++) {
-        bokeh.push({
-            x: (canvas.width / 24) * i + (Math.random() - 0.5) * 60,
-            y: canvas.height * (0.15 + Math.random() * 0.45),
-            r: 22 + Math.random() * 55,
-            phase: Math.random() * Math.PI * 2,
-            speed: 0.3 + Math.random() * 0.6
-        });
-    }
+    for (let i = 0; i < 24; i++) bokeh.push({ x: (canvas.width / 24) * i + (Math.random() - 0.5) * 60, y: canvas.height * (0.15 + Math.random() * 0.45), r: 22 + Math.random() * 55, phase: Math.random() * Math.PI * 2, speed: 0.3 + Math.random() * 0.6 });
 }
-window.addEventListener('resize', buildStage);
-buildStage();
+window.addEventListener('resize', buildStage); buildStage();
 
-function highlightMoodBtn(m) {
-    document.querySelectorAll('.mood-btn').forEach(b => b.classList.toggle('active', b.dataset.mood === m));
-}
+function highlightMoodBtn(m) { document.querySelectorAll('.mood-btn').forEach(b => b.classList.toggle('active', b.dataset.mood === m)); }
+function setMoodManual(m, keepAutoBtn = false) { const idx = moodOrder.indexOf(m); if (idx !== -1) { moodIndex = idx; moodTimer = 0; if (!keepAutoBtn) { autoMode = false; highlightMoodBtn(m); } } }
+document.querySelectorAll('.mood-btn').forEach(btn => btn.onclick = () => { const m = btn.dataset.mood; highlightMoodBtn(m); if (m === 'auto') { autoMode = true; moodIndex = 0; } else setMoodManual(m, false); });
 
-function setMoodManual(m, keepAutoBtn = false) {
-    const idx = moodOrder.indexOf(m);
-    if (idx !== -1) {
-        moodIndex = idx; moodTimer = 0;
-        if (!keepAutoBtn) { autoMode = false; highlightMoodBtn(m); }
-    }
+function spawnBurst(x, y, c) { for (let i = 0; i < 12; i++) { const a = (Math.PI * 2 / 12) * i + Math.random() * 0.4, s = Math.random() * 3 + 1.4; sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, color: c }); } }
+window.addEventListener('click', e => { const pal = moodPalettes[moodOrder.at(moodIndex)]; const col = pal.at(Math.floor((e.clientX / canvas.width) * pal.length)) || '#00f5d4'; spawnBurst(e.clientX, e.clientY, col); });
+
+function getSpectrumColor(pal, ratio) { return pal.at(Math.min(pal.length - 1, Math.floor(ratio * pal.length))); }
+function getBarHeight(ratio, row, maxPeak) {
+    let val = 0;
+    if (analyser && dataArray && !audio.paused) { const bin = Math.min(dataArray.length - 1, Math.floor(ratio * (dataArray.length * 0.75))); val = dataArray.at(bin) / 255; }
+    else if (!audio.paused) val = 0.28 + 0.25 * Math.sin(sceneTime * 4 + ratio * 12 + row) + 0.18 * Math.cos(sceneTime * 6.5 - ratio * 8);
+    else val = 0.08 + 0.06 * Math.sin(sceneTime * 1.5 + ratio * 9 + row);
+    return Math.max(4, val * maxPeak);
 }
 
-document.querySelectorAll('.mood-btn').forEach(btn => btn.onclick = () => {
-    const m = btn.dataset.mood;
-    highlightMoodBtn(m);
-    if (m === 'auto') { autoMode = true; moodIndex = 0; }
-    else setMoodManual(m, false);
-});
-
-function spawnBurst(x, y, c) {
-    for (let i = 0; i < 12; i++) {
-        const a = (Math.PI * 2 / 12) * i + Math.random() * 0.4, s = Math.random() * 3 + 1.4;
-        sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, color: c });
-    }
-}
-
-window.addEventListener('click', e => {
-    const pal = moodPalettes[moodOrder.at(moodIndex)];
-    const col = pal.at(Math.floor((e.clientX / canvas.width) * pal.length)) || '#00f5d4';
-    spawnBurst(e.clientX, e.clientY, col);
-});
-
-function getSpectrumColor(pal, ratio) {
-    const idx = Math.min(pal.length - 1, Math.floor(ratio * pal.length));
-    return pal.at(idx);
-}
 function animateStage() {
     sceneTime += 0.022;
-    if (autoMode) {
-        moodTimer++;
-        if (moodTimer > 500) {
-            moodTimer = 0;
-            moodIndex = (moodIndex + 1) % moodOrder.length;
-        }
-    }
+    if (autoMode) { moodTimer++; if (moodTimer > 500) { moodTimer = 0; moodIndex = (moodIndex + 1) % moodOrder.length; } }
+    if (analyser && dataArray && !audio.paused) analyser.getByteFrequencyData(dataArray);
 
-    if (analyser && dataArray && !audio.paused) {
-        analyser.getByteFrequencyData(dataArray);
-    }
-
-    const pal = moodPalettes[moodOrder.at(moodIndex)];
-    const horizon = canvas.height * 0.64;
-
+    const pal = moodPalettes[moodOrder.at(moodIndex)], horizon = canvas.height * 0.64;
+    ctx.globalCompositeOperation = 'source-over';
     const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    bgGrad.addColorStop(0, '#04050c');
-    bgGrad.addColorStop(0.6, '#090b1a');
-    bgGrad.addColorStop(1, '#030408');
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    bgGrad.addColorStop(0, '#04050c'); bgGrad.addColorStop(0.6, '#090b1a'); bgGrad.addColorStop(1, '#030408');
+    ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    let bassEnergy = 0;
-    if (analyser && dataArray && !audio.paused) {
-        bassEnergy = ((dataArray.at(0) + dataArray.at(1) + dataArray.at(2)) / (3 * 255));
-    } else if (!audio.paused) {
-        bassEnergy = 0.35 + 0.25 * Math.sin(sceneTime * 5);
-    }
-
+    let bassEnergy = (analyser && dataArray && !audio.paused) ? ((dataArray.at(0) + dataArray.at(1) + dataArray.at(2)) / (3 * 255)) : (!audio.paused ? 0.35 + 0.25 * Math.sin(sceneTime * 5) : 0);
     ctx.globalCompositeOperation = 'screen';
     bokeh.forEach(b => {
-        const ratio = b.x / canvas.width;
-        const col = getSpectrumColor(pal, ratio);
-        const pulse = (0.75 + 0.2 * Math.sin(sceneTime * b.speed + b.phase)) + bassEnergy * 0.45;
-        const by = b.y + Math.sin(sceneTime * 0.7 + b.phase) * 14;
+        const ratio = b.x / canvas.width, col = getSpectrumColor(pal, ratio), pulse = (0.75 + 0.2 * Math.sin(sceneTime * b.speed + b.phase)) + bassEnergy * 0.45, by = b.y + Math.sin(sceneTime * 0.7 + b.phase) * 14;
         const g = ctx.createRadialGradient(b.x, by, 2, b.x, by, b.r * pulse);
-        g.addColorStop(0, col + '66');
-        g.addColorStop(0.5, col + '20');
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(b.x, by, b.r * pulse, 0, Math.PI * 2); ctx.fill();
+        g.addColorStop(0, col + '66'); g.addColorStop(0.5, col + '20'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, by, b.r * pulse, 0, Math.PI * 2); ctx.fill();
     });
 
-    const rows = 5;
-    const cols = Math.max(54, Math.floor(canvas.width / 14));
-    const maxPeak = canvas.height * 0.34;
-
+    const rows = 5, cols = Math.max(54, Math.floor(canvas.width / 14)), maxPeak = canvas.height * 0.34;
     for (let r = 0; r < rows; r++) {
-        const depth = (r + 1) / rows;
-        const baseY = horizon + (r - 2) * 26;
-        const stepX = canvas.width / cols;
-
+        const depth = (r + 1) / rows, baseY = horizon + (r - 2) * 26, stepX = canvas.width / cols;
         ctx.beginPath();
-        for (let c = 0; c <= cols; c++) {
-            const x = c * stepX;
-            const ratio = c / cols;
-            const h = getBarHeight(ratio, r, maxPeak) * depth;
-            const y = baseY - h;
-            if (c === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = getSpectrumColor(pal, 0.5) + '38';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
+        for (let c = 0; c <= cols; c++) { const x = c * stepX, h = getBarHeight(c / cols, r, maxPeak) * depth, y = baseY - h; if (c === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+        ctx.strokeStyle = getSpectrumColor(pal, 0.5) + '38'; ctx.lineWidth = 1; ctx.stroke();
         for (let c = 0; c < cols; c++) {
-            const x = c * stepX + stepX * 0.5;
-            const ratio = c / cols;
-            const col = getSpectrumColor(pal, ratio);
-            const h = getBarHeight(ratio, r, maxPeak) * depth;
-            const topY = baseY - h;
-
-            if (r >= 2 && h > 10) {
-                const beam = ctx.createLinearGradient(x, topY, x, baseY);
-                beam.addColorStop(0, col + 'dd');
-                beam.addColorStop(1, col + '00');
-                ctx.strokeStyle = beam;
-                ctx.lineWidth = r === 4 ? 2.4 : 1.4;
-                ctx.beginPath(); ctx.moveTo(x, topY); ctx.lineTo(x, baseY); ctx.stroke();
-
-                const refl = ctx.createLinearGradient(x, baseY + 4, x, baseY + h * 0.85);
-                refl.addColorStop(0, col + '48');
-                refl.addColorStop(1, col + '00');
-                ctx.strokeStyle = refl;
-                ctx.lineWidth = 3.6;
-                ctx.beginPath(); ctx.moveTo(x, baseY + 4); ctx.lineTo(x, baseY + h * 0.85); ctx.stroke();
-            }
-
-            ctx.fillStyle = r >= 3 ? '#ffffff' : col;
-            ctx.beginPath(); ctx.arc(x, topY, r >= 3 ? 2.2 : 1.3, 0, Math.PI * 2); ctx.fill();
+            const x = c * stepX + stepX * 0.5, ratio = c / cols, col = getSpectrumColor(pal, ratio), h = getBarHeight(ratio, r, maxPeak) * depth, barW = Math.max(2, stepX * 0.45);
+            ctx.fillStyle = col + (r === rows - 1 ? 'cc' : '55'); ctx.fillRect(x - barW * 0.5, baseY - h, barW, h);
+            ctx.fillStyle = col + '28'; ctx.fillRect(x - barW * 0.5, baseY + 2, barW, h * 0.45);
         }
     }
-    sparks = sparks.filter(s => s.life > 0);
-    sparks.forEach(s => {
-        s.x += s.vx; s.y += s.vy; s.life -= 0.03;
-        ctx.save(); ctx.globalAlpha = Math.max(0, s.life); ctx.fillStyle = s.color;
-        ctx.beginPath(); ctx.arc(s.x, s.y, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-    });
 
-    ctx.globalCompositeOperation = 'source-over';
+    for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.035;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.fillStyle = s.color; ctx.globalAlpha = s.life; ctx.beginPath(); ctx.arc(s.x, s.y, 3 * s.life, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    }
+
+    vCtx.clearRect(0, 0, vizCanvas.width, vizCanvas.height);
+    const vBars = 48, vStep = vizCanvas.width / vBars;
+    for (let i = 0; i < vBars; i++) {
+        const ratio = i / vBars, col = getSpectrumColor(pal, ratio), vh = getBarHeight(ratio, 2, 22);
+        vCtx.fillStyle = col; vCtx.fillRect(i * vStep + 1, 24 - vh, Math.max(2, vStep - 3), vh);
+    }
     requestAnimationFrame(animateStage);
 }
 
-function getBarHeight(ratio, row, maxPeak) {
-    const idleWave = 8 + Math.sin(ratio * 18 + sceneTime * 1.6 + row) * 6;
-    if (audio.paused) return Math.max(3, idleWave);
-
-    if (analyser && dataArray) {
-        const binIdx = Math.min(dataArray.length - 1, Math.floor(ratio * (dataArray.length * 0.75)));
-        const raw = dataArray.at(binIdx) / 255;
-        const rowShift = Math.sin(ratio * 12 + row * 1.4 + sceneTime * 2) * 0.12;
-        return Math.max(6, Math.pow(Math.max(0, raw + rowShift), 1.35) * maxPeak);
-    }
-
-    const beat = Math.abs(Math.sin(sceneTime * 4.2 + ratio * 14 + row * 0.9));
-    const sub = Math.abs(Math.cos(sceneTime * 6.5 - ratio * 22));
-    return 12 + Math.pow(beat * sub, 1.4) * (maxPeak * 0.85);
-}
-
-const vizCanvas = document.getElementById('vizCanvas');
-const vCtx = vizCanvas.getContext('2d');
-let audioCtx = null, analyser = null, dataArray = null, vizSourceConnected = false;
-
-function initVisualizer() {
-    if (vizSourceConnected || window.location.protocol === 'file:') return;
-    try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
-        audioCtx = new AudioContext();
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = 0.82;
-        const src = audioCtx.createMediaElementSource(audio);
-        src.connect(analyser);
-        analyser.connect(audioCtx.destination);
-        dataArray = new Uint8Array(analyser.frequencyBinCount);
-        vizSourceConnected = true;
-    } catch (e) { vizSourceConnected = false; }
-}
-
-audio.addEventListener('play', () => {
-    initVisualizer();
-    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-});
-
-function drawVisualizer() {
-    const w = vizCanvas.width = vizCanvas.offsetWidth || 600;
-    const h = vizCanvas.height = 24;
-    vCtx.clearRect(0, 0, w, h);
-
-    const bars = 48, gap = 3;
-    const barW = Math.max(2, (w - gap * (bars - 1)) / bars);
-    const grad = vCtx.createLinearGradient(0, 0, w, 0);
-    grad.addColorStop(0, '#00f5d4'); grad.addColorStop(0.35, '#a855f7'); grad.addColorStop(0.7, '#ff2a85'); grad.addColorStop(1, '#fee440');
-    vCtx.fillStyle = grad;
-
-    for (let i = 0; i < bars; i++) {
-        let val = 2;
-        if (!audio.paused) {
-            if (analyser && dataArray) val = Math.max(3, (dataArray.at(i % dataArray.length) / 255) * h);
-            else val = 4 + Math.abs(Math.sin(sceneTime * 4.5 + i * 0.45)) * (h - 5);
-        }
-        vCtx.globalAlpha = audio.paused ? 0.25 : 0.92;
-        vCtx.fillRect(i * (barW + gap), h - val, barW, val);
-    }
-    requestAnimationFrame(drawVisualizer);
-}
-
-renderPlaylist('Все');
 animateStage();
-drawVisualizer();
+renderPlaylist('Все');
 </script>
-<footer>
-  <p>© 2026 Водолей Музыка. Все права на тексты песен защищены.</p>
-  <p><small>Музыкальное сопровождение создано с использованием технологий ИИ.</small></p>
-</footer>
-
 </body>
 </html>
