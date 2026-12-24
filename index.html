@@ -178,28 +178,26 @@ function getTrackKey(file) {
 
 function fetchTrackCount(file) {
     const key = getTrackKey(file);
-    fetch('https://' + 'abacus.jasoncameron.dev' + '/get/vodoley-music/' + key)
-        .then(r => r.ok ? r.json() : { value: 0 })
-        .then(d => {
-            playCounts[file] = d.value || 0;
-            const badge = document.querySelector(`[data-count="${CSS.escape(file)}"]`);
-            if (badge) badge.textContent = '🎧 ' + playCounts[file];
-        }).catch(() => {});
+    const saved = Number(localStorage.getItem('vodoley_cnt_' + key) || 0);
+    playCounts[file] = saved;
+    const badge = document.querySelector(`[data-count="${CSS.escape(file)}"]`);
+    if (badge) badge.textContent = '🎧 ' + saved;
 }
 
 function registerPlay(file) {
     if (countedSession[file]) return;
     countedSession[file] = true;
-    fetch('https://' + 'abacus.jasoncameron.dev' + '/hit/vodoley-music/' + key)
-        .then(r => r.ok ? r.json() : null)
-        .then(d => {
-            if (d && typeof d.value === 'number') {
-                playCounts[file] = d.value;
-                const badge = document.querySelector(`[data-count="${CSS.escape(file)}"]`);
-                if (badge) badge.textContent = '🎧 ' + playCounts[file];
-            }
-        }).catch(() => {});
+    const key = getTrackKey(file);
+    const nextVal = (playCounts[file] || 0) + 1;
+    playCounts[file] = nextVal;
+    localStorage.setItem('vodoley_cnt_' + key, String(nextVal));
+    const badge = document.querySelector(`[data-count="${CSS.escape(file)}"]`);
+    if (badge) badge.textContent = '🎧 ' + nextVal;
+    if (typeof ym === 'function') {
+        ym(115433456, 'reachGoal', 'play_track', { track: getFileName(file) });
+    }
 }
+
 
 
 allTracks.forEach(t => fetchTrackCount(t.file));
