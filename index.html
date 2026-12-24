@@ -178,10 +178,10 @@ function getTrackKey(file) {
 
 function fetchTrackCount(file) {
     const key = getTrackKey(file);
-    fetch('https://counterapi.dev' + key)
-        .then(r => r.ok ? r.json() : { count: 0 })
+    fetch('https://' + 'abacus.jasoncameron.dev' + '/get/vodoley-music/' + key)
+        .then(r => r.ok ? r.json() : { value: 0 })
         .then(d => {
-            playCounts[file] = d.count || 0;
+            playCounts[file] = d.value || 0;
             const badge = document.querySelector(`[data-count="${CSS.escape(file)}"]`);
             if (badge) badge.textContent = '🎧 ' + playCounts[file];
         }).catch(() => {});
@@ -190,17 +190,17 @@ function fetchTrackCount(file) {
 function registerPlay(file) {
     if (countedSession[file]) return;
     countedSession[file] = true;
-    const key = getTrackKey(file);
-    fetch('https://counterapi.dev' + key + '/up')
+    fetch('https://' + 'abacus.jasoncameron.dev' + '/hit/vodoley-music/' + key)
         .then(r => r.ok ? r.json() : null)
         .then(d => {
-            if (d && typeof d.count === 'number') {
-                playCounts[file] = d.count;
+            if (d && typeof d.value === 'number') {
+                playCounts[file] = d.value;
                 const badge = document.querySelector(`[data-count="${CSS.escape(file)}"]`);
                 if (badge) badge.textContent = '🎧 ' + playCounts[file];
             }
         }).catch(() => {});
 }
+
 
 allTracks.forEach(t => fetchTrackCount(t.file));
 
