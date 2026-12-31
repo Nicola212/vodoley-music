@@ -21,6 +21,6 @@ window.TRACK_LIST = [
   {file: "Русский Стяг.mp3", "genre": "Рок"},
   {file: "Связь держал.mp3", "genre": "Рок"},
   {file: "Огни на ёлке.mp3", "genre": "Электронная"},
-  {"file": "elochka.mp3", "title": "Ёлочка", "genre": "Лирика"},
+  {file: "elochka.mp3", "title": "Ёлочка", "genre": "Лирика"},
 ];
 
